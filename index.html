@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: right; margin-bottom: 10px;">
+            <span id="userEmail"></span>
+            <button onclick="signOut()" style="margin-left: 10px;">Sign Out</button>
+        </div>
+        <h1>📝 My Notes App</h1>
+        
+        <!-- Create Note Section -->
+        <div class="create-section">
+            <h2>Create New Note</h2>
+            <input type="text" id="noteTitle" placeholder="Enter note title...">
+            <textarea id="noteContent" placeholder="Write your note here..."></textarea>
+            <button onclick="summarizeNote()" style="background-color: #9b59b6; margin-bottom: 10px;">✨ AI Summarize</button>
+            <div id="aiSummary" style="display:none; background: #f0f0f0; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+                <strong>AI Summary:</strong>
+                <p id="summaryText"></p>
+            </div>
+            <input type="file" id="noteImage" accept="image/*">
+            <button onclick="createNote()">Create Note</button>
+        </div>
+
+        <!-- Notes Display Section -->
+        <div class="notes-section">
+            <h2>My Notes</h2>
+            <button onclick="loadNotes()">Refresh Notes</button>
+            <div id="notesContainer">
+                <p>Click "Refresh Notes" to load your notes</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check authentication on page load
+        checkAuth();
+        document.getElementById('userEmail').textContent = localStorage.getItem('userEmail') || '';
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Notes App - Login</h1>
+        
+        <div class="auth-section">
+            <div id="loginForm">
+                <h2>Sign In</h2>
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button onclick="signIn()">Sign In</button>
+                <p>Don't have an account? <a href="#" onclick="showSignUp()">Sign Up</a></p>
+            </div>
+
+            <div id="signupForm" style="display:none;">
+                <h2>Sign Up</h2>
+                <input type="email" id="signupEmail" placeholder="Email">
+                <input type="password" id="signupPassword" placeholder="Password (min 8 characters)">
+                <button onclick="signUp()">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="showSignIn()">Sign In</a></p>
+            </div>
+
+            <div id="verifyForm" style="display:none;">
+                <h2>Verify Email</h2>
+                <p>Please enter the verification code sent to your email</p>
+                <input type="text" id="verifyCode" placeholder="Verification Code">
+                <button onclick="confirmSignUp()">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
